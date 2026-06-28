@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Popup</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Courier New", monospace;
+    }
+
+    body {
+      background: #fff8f8;
+      overflow: hidden;
+      height: 100vh;
+      position: relative;
+    }
+
+    .screen {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .question-box {
+      text-align: center;
+      background: #ffe6ee;
+      border: 4px solid #d98ca3;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 0 #d98ca3;
+    }
+
+    .question-box h1 {
+      font-size: 28px;
+      color: #a85c74;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 320px;
+      height: 140px;
+      margin: 0 auto;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 12px;
+      position: absolute;
+      transition: 0.2s ease;
+    }
+
+    #yesBtn {
+      left: 40px;
+      top: 40px;
+      background: #ff8fb1;
+      color: white;
+      box-shadow: 0 4px 0 #d96d90;
+    }
+
+    #noBtn {
+      left: 180px;
+      top: 40px;
+      background: #ffd3df;
+      color: #a85c74;
+      box-shadow: 0 4px 0 #d9a7b8;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .love-screen {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: #fffafc;
+      overflow: hidden;
+    }
+
+    .hearts-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(#d88aa0 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.45;
+    }
+
+    .window {
+      width: 380px;
+      background: #f8d7df;
+      border: 5px solid #c97d91;
+      box-shadow: 8px 8px 0 rgba(201, 125, 145, 0.35);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .title-bar {
+      background: #efbcc9;
+      border-bottom: 4px solid #c97d91;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a45069;
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    .window-controls {
+      font-size: 18px;
+    }
+
+    .window-content {
+      padding: 18px;
+    }
+
+    .heart-row {
+      display: flex;
+      justify-content: space-around;
+      color: #c45d79;
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .image-box {
+      background:
+        linear-gradient(45deg, #f5cfd9 25%, transparent 25%),
+        linear-gradient(-45deg, #f5cfd9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f5cfd9 75%),
+        linear-gradient(-45deg, transparent 75%, #f5cfd9 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      background-color: #ffdfe8;
+      border: 4px solid #d98ca3;
+      padding: 24px 10px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-box .msg {
+      color: #7f3f54;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .cat {
+      font-size: 72px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .small-text {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #8b5a6b;
+    }
+
+    .floating-heart {
+      position: absolute;
+      color: #e18aa3;
+      animation: floatUp linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .question-box {
+        width: 90%;
+      }
+
+      .buttons {
+        width: 260px;
+      }
+
+      #yesBtn {
+        left: 20px;
+      }
+
+      #noBtn {
+        left: 140px;
+      }
+
+      .window {
+        width: 90%;
+      }
+
+      .title-bar {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen" id="startScreen">
+    <div class="question-box">
+      <h1>Do you love me? :3</h1>
+      <div class="buttons" id="buttonArea">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="love-screen hidden" id="loveScreen">
+    <div class="hearts-bg"></div>
+
+    <div class="window">
+      <div class="title-bar">
+        <span>LOVE</span>
+        <span class="window-controls">- □ ×</span>
+      </div>
+
+      <div class="window-content">
+        <div class="heart-row">
+          <span>❤</span>
+          <span>❤</span>
+          <span>❤</span>
+        </div>
+
+        <div class="image-box">
+          <div class="msg">Yippeeee!</div>
+          <div class="cat">🐈‍⬛</div>
+          <div class="small-text">Valentine Date secured. Cute mode activated.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttonArea = document.getElementById("buttonArea");
+    const startScreen = document.getElementById("startScreen");
+    const loveScreen = document.getElementById("loveScreen");
+
+    function moveNoButton() {
+      const areaRect = buttonArea.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = areaRect.width - btnRect.width;
+      const maxY = areaRect.height - btnRect.height;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      startScreen.classList.add("hidden");
+      loveScreen.classList.remove("hidden");
+      createFloatingHearts();
+    });
+
+    function createFloatingHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.textContent = Math.random() > 0.5 ? "❤" : "♥";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-30px";
+        heart.style.fontSize = 12 + Math.random() * 24 + "px";
+        heart.style.animationDuration = 4 + Math.random() * 5 + "s";
+        heart.style.animationDelay = Math.random() * 4 + "s";
+        document.getElementById("loveScreen").appendChild(heart);
+      }
+    }
+  </script>
+</body>
+</html>
